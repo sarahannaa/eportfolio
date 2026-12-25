@@ -19,9 +19,7 @@
   --soft-teal: #E5F4F2;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html {
   scroll-behavior: smooth;
@@ -36,9 +34,7 @@ body {
   background: var(--bg);
 }
 
-a {
-  color: #589DA5;
-}
+a { color: #589DA5; }
 
 nav {
   position: sticky;
@@ -101,18 +97,18 @@ h2 {
   margin-bottom: 35px;
 }
 
-/* HERO */
+/* HOMEPAGE */
 
 .hero {
   background: linear-gradient(125deg,#D8F0EF,#C5E7E7,#F9DCE8);
-  padding: 85px 25px;
+  padding: 75px 25px;
 }
 
 .hero-inner {
   max-width: 1100px;
   margin: auto;
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
+  grid-template-columns: 1.4fr 1fr;
   gap: 45px;
   align-items: center;
 }
@@ -150,7 +146,7 @@ h2 {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 28px;
+  margin-top: 25px;
 }
 
 .btn {
@@ -179,10 +175,31 @@ h2 {
   box-shadow: 0 5px 14px rgba(55,104,115,.13);
 }
 
+/* SDG CARD */
+
+.sdg-home {
+  margin-top: 28px;
+  padding: 22px 25px;
+  border-radius: 18px;
+  background: rgba(255,255,255,.65);
+  border: 1px solid rgba(255,255,255,.8);
+}
+
+.sdg-home strong {
+  color: #B77994;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.sdg-home p {
+  margin: 0;
+  color: #557D84;
+}
+
 /* PROFILE */
 
 .profile-card {
-  background: rgba(255,255,255,.8);
+  background: rgba(255,255,255,.85);
   border: 1px solid white;
   border-radius: 25px;
   padding: 30px;
@@ -203,7 +220,7 @@ h2 {
 }
 
 .profile-card h3 {
-  font-size: 1.45rem;
+  font-size: 1.35rem;
   margin: 0 0 5px;
 }
 
@@ -214,61 +231,21 @@ h2 {
 
 .profile-detail {
   border-top: 1px solid var(--line);
-  padding: 11px 0;
+  padding: 10px 0;
   font-size: .9rem;
 }
 
 .profile-detail strong {
   display: block;
   color: #C47F9D;
-  font-size: .78rem;
+  font-size: .76rem;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
 
-/* INTRODUCTION AND SDG */
-
-.intro-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 22px;
-  margin-top: 25px;
-}
-
-.info-card {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 28px;
-  box-shadow: 0 5px 18px rgba(55,104,115,.05);
-}
-
-.info-card h3 {
-  margin-top: 0;
-  font-size: 1.35rem;
-}
-
-.sdg-card {
-  background: linear-gradient(145deg,#E5F4F2,#FFF0F5);
-  border: 1px solid #E7DCE5;
-}
-
-.sdg-number {
-  font-size: 3rem;
-  font-weight: bold;
-  color: #589DA5;
-  line-height: 1.1;
-}
-
-.sdg-card h3 {
-  margin: 8px 0;
-}
-
 /* LABORATORY CARDS */
 
-#labs {
-  max-width: 1500px;
-}
+#labs { max-width: 1500px; }
 
 #labList {
   display: grid;
@@ -289,7 +266,9 @@ h2 {
   transition: .2s;
 }
 
-.lab-card:hover {
+.lab-card:hover,
+.skill-card:hover,
+.project-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 10px 25px rgba(55,104,115,.10);
 }
@@ -316,7 +295,7 @@ h2 {
   margin: 8px 0;
 }
 
-/* YOUTUBE VIDEO */
+/* YOUTUBE VIDEOS */
 
 .video {
   position: relative;
@@ -335,8 +314,6 @@ h2 {
   height: 100%;
   border: 0;
 }
-
-/* LAB REFLECTION */
 
 .lab-card .reflection {
   background: transparent;
@@ -372,11 +349,6 @@ h2 {
   height: 100%;
   box-shadow: 0 5px 18px rgba(55,104,115,.05);
   transition: .2s;
-}
-
-.project-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 25px rgba(55,104,115,.10);
 }
 
 .project-label {
@@ -462,11 +434,6 @@ h2 {
   transition: .2s;
 }
 
-.skill-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 25px rgba(55,104,115,.10);
-}
-
 .skill-card h3 {
   font-size: 1.15rem;
   margin: 0 0 8px;
@@ -499,9 +466,7 @@ h2 {
   font-weight: 600;
 }
 
-.resource-list a:hover {
-  text-decoration: underline;
-}
+.resource-list a:hover { text-decoration: underline; }
 
 .acknowledgement {
   background: var(--soft-pink);
@@ -520,9 +485,7 @@ footer {
   color: #557D84;
 }
 
-footer strong {
-  color: #376873;
-}
+footer strong { color: #376873; }
 
 /* RESPONSIVE DESIGN */
 
@@ -533,7 +496,9 @@ footer strong {
 }
 
 @media(max-width:768px) {
-  #projectList {
+  #projectList { grid-template-columns: 1fr; }
+
+  .hero-inner {
     grid-template-columns: 1fr;
   }
 }
@@ -545,57 +510,27 @@ footer strong {
     overflow-x: auto;
   }
 
-  .hero-inner,
-  .intro-grid,
-  .project-grid {
-    grid-template-columns: 1fr;
-  }
+  .hero { padding: 60px 22px; }
 
-  .hero {
-    padding: 60px 22px;
-  }
+  .skills-grid { grid-template-columns: repeat(2,1fr); }
 
-  .skills-grid {
-    grid-template-columns: repeat(2,1fr);
-  }
-
-  .project-card {
-    padding: 22px;
-  }
+  .project-card { padding: 22px; }
 }
 
 @media(max-width:650px) {
-  #labList {
-    grid-template-columns: 1fr;
-  }
-
-  .lab-card {
-    padding: 22px;
-  }
+  #labList { grid-template-columns: 1fr; }
+  .lab-card { padding: 22px; }
 }
 
 @media(max-width:450px) {
-  .skills-grid {
-    grid-template-columns: 1fr;
-  }
-
-  section {
-    padding: 55px 18px;
-  }
-
-  .hero h1 {
-    font-size: 3rem;
-  }
+  .skills-grid { grid-template-columns: 1fr; }
+  section { padding: 55px 18px; }
+  .hero h1 { font-size: 3rem; }
 }
 
 @media(prefers-reduced-motion:reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  * {
-    transition: none !important;
-  }
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
 }
 </style>
 </head>
@@ -606,7 +541,6 @@ footer strong {
 
 <nav aria-label="Main navigation">
   <a href="#home">Home</a>
-  <a href="#about">About</a>
   <a href="#labs">Labs</a>
   <a href="#projects">Projects</a>
   <a href="#reflection">Reflection</a>
@@ -614,12 +548,14 @@ footer strong {
   <a href="#resources">Resources</a>
 </nav>
 
-<!-- HERO -->
+<!-- HOMEPAGE -->
 
 <header class="hero" id="home">
+
   <div class="hero-inner">
 
     <div>
+
       <span class="hero-tag">MOBILE PROGRAMMING · E-PORTFOLIO</span>
 
       <h1>SecondLife.</h1>
@@ -627,27 +563,39 @@ footer strong {
       <p class="hero-subtitle">Giving textbooks a second life.</p>
 
       <p class="hero-description">
-        Hello! I'm Sarah Hanna, a Computer Science student at
+        I am Sarah Hanna, a Computer Science student at
         Universiti Kebangsaan Malaysia. This portfolio documents
-        my learning journey in mobile application development
-        through laboratory activities and the development of
-        SecondLife.
+        my journey in mobile application development through
+        laboratory activities and the development of SecondLife.
       </p>
 
       <div class="hero-buttons">
-        <a href="#labs" class="btn btn-primary">Explore My Work →</a>
-        <a href="#projects" class="btn btn-secondary">View Projects</a>
+        <a href="#labs" class="btn btn-primary">
+          Explore My Work →
+        </a>
       </div>
+
+      <div class="sdg-home">
+        <strong>SDG 12: Responsible Consumption and Production</strong>
+        <p>
+          SecondLife encourages students to reuse pre-loved
+          textbooks, reduce waste and give learning materials
+          a second life instead of leaving them unused or
+          throwing them away.
+        </p>
+      </div>
+
     </div>
 
     <aside class="profile-card">
+
       <div class="profile-circle">SH</div>
 
       <h3>Sarah Hanna</h3>
       <p class="profile-subtitle">Computer Science Student</p>
 
       <div class="profile-detail">
-        <strong>Matric Number</strong>
+        <strong>Matric</strong>
         A211516
       </div>
 
@@ -665,58 +613,14 @@ footer strong {
         <strong>University</strong>
         Universiti Kebangsaan Malaysia
       </div>
+
     </aside>
 
   </div>
+
 </header>
 
 <main>
-
-<!-- ABOUT AND SDG -->
-
-<section id="about">
-
-  <div class="section-label">About My Work</div>
-  <h2>Technology with a meaningful purpose.</h2>
-
-  <p class="section-intro">
-    This e-Portfolio documents my practical work, progress and
-    reflections throughout the Mobile Programming course.
-  </p>
-
-  <div class="intro-grid">
-
-    <article class="info-card">
-      <h3>My Application: SecondLife</h3>
-
-      <p>
-        SecondLife is a pre-loved textbook marketplace concept
-        designed to help university students buy and sell used
-        textbooks. Instead of leaving books unused or throwing
-        them away after a semester, students can pass them on
-        to others who need affordable study materials.
-      </p>
-
-      <p>
-        The application was developed using Kotlin and
-        Jetpack Compose as part of my Mobile Programming
-        coursework.
-      </p>
-    </article>
-
-    <article class="info-card sdg-card">
-      <div class="sdg-number">12</div>
-      <h3>Responsible Consumption and Production</h3>
-
-      <p>
-        SecondLife supports SDG 12 by encouraging students to
-        reuse textbooks, reduce waste and extend the life of
-        learning materials.
-      </p>
-    </article>
-
-  </div>
-</section>
 
 <!-- LABS -->
 
