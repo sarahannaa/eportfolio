@@ -1,10 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Sarah Hanna | SecondLife e-Portfolio</title>
 
 <style>
@@ -20,9 +18,7 @@
   --soft-teal: #E5F4F2;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html {
   scroll-behavior: smooth;
@@ -37,9 +33,7 @@ body {
   background: var(--bg);
 }
 
-a {
-  color: #589DA5;
-}
+a { color: #589DA5; }
 
 nav {
   position: sticky;
@@ -105,12 +99,7 @@ h2 {
 /* HERO */
 
 .hero {
-  background: linear-gradient(
-    125deg,
-    #D8F0EF,
-    #C5E7E7,
-    #F9DCE8
-  );
+  background: linear-gradient(125deg,#D8F0EF,#C5E7E7,#F9DCE8);
   padding: 85px 25px;
 }
 
@@ -232,7 +221,7 @@ h2 {
   letter-spacing: 1px;
 }
 
-/* INTRODUCTION AND SDG */
+/* ABOUT AND SDG */
 
 .intro-grid {
   display: grid;
@@ -266,19 +255,15 @@ h2 {
   line-height: 1.1;
 }
 
-.sdg-card h3 {
-  margin: 8px 0;
-}
+.sdg-card h3 { margin: 8px 0; }
 
-/* LABORATORY CARDS */
+/* LABS */
 
-#labs {
-  max-width: 1500px;
-}
+#labs { max-width: 1500px; }
 
 #labList {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3,minmax(0,1fr));
   gap: 24px;
   margin-top: 30px;
   align-items: stretch;
@@ -310,7 +295,7 @@ h2 {
 }
 
 .lab-card h3 {
-  font-family: Arial, sans-serif;
+  font-family: Arial,sans-serif;
   font-size: 1.4rem;
   margin: 0 0 12px;
   color: #292929;
@@ -322,7 +307,7 @@ h2 {
   margin: 8px 0;
 }
 
-/* YOUTUBE VIDEO */
+/* VIDEOS */
 
 .video {
   position: relative;
@@ -341,8 +326,6 @@ h2 {
   height: 100%;
   border: 0;
 }
-
-/* LAB REFLECTION */
 
 .lab-card .reflection {
   background: transparent;
@@ -415,12 +398,6 @@ h2 {
   margin: 0;
   color: var(--muted);
   font-size: .94rem;
-}
-
-.github-note {
-  color: var(--muted);
-  font-size: .9rem;
-  margin-top: 18px;
 }
 
 /* REFLECTION */
@@ -497,9 +474,7 @@ h2 {
   font-weight: 600;
 }
 
-.resource-list a:hover {
-  text-decoration: underline;
-}
+.resource-list a:hover { text-decoration: underline; }
 
 .acknowledgement {
   background: var(--soft-pink);
@@ -518,19 +493,15 @@ footer {
   color: #557D84;
 }
 
-footer strong {
-  color: #376873;
-}
+footer strong { color: #376873; }
 
 /* RESPONSIVE DESIGN */
 
-@media(max-width: 1000px) {
-  #labList {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+@media(max-width:1000px) {
+  #labList { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 
-@media(max-width: 750px) {
+@media(max-width:750px) {
   nav {
     justify-content: flex-start;
     flex-wrap: nowrap;
@@ -543,58 +514,32 @@ footer strong {
     grid-template-columns: 1fr;
   }
 
-  .hero {
-    padding: 60px 22px;
-  }
+  .hero { padding: 60px 22px; }
 
-  .skills-grid {
-    grid-template-columns: repeat(2,1fr);
-  }
+  .skills-grid { grid-template-columns: repeat(2,1fr); }
 
-  .project-card {
-    padding: 22px;
-  }
+  .project-card { padding: 22px; }
 }
 
-@media(max-width: 650px) {
-  #labList {
-    grid-template-columns: 1fr;
-  }
-
-  .lab-card {
-    padding: 22px;
-  }
+@media(max-width:650px) {
+  #labList { grid-template-columns: 1fr; }
+  .lab-card { padding: 22px; }
 }
 
-@media(max-width: 450px) {
-  .skills-grid {
-    grid-template-columns: 1fr;
-  }
-
-  section {
-    padding: 55px 18px;
-  }
-
-  .hero h1 {
-    font-size: 3rem;
-  }
+@media(max-width:450px) {
+  .skills-grid { grid-template-columns: 1fr; }
+  section { padding: 55px 18px; }
+  .hero h1 { font-size: 3rem; }
 }
 
 @media(prefers-reduced-motion:reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  * {
-    transition: none !important;
-  }
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
 }
 </style>
 </head>
 
 <body>
-
-<!-- NAVIGATION -->
 
 <nav>
   <a href="#home">Home</a>
@@ -606,16 +551,11 @@ footer strong {
   <a href="#resources">Resources</a>
 </nav>
 
-<!-- HERO -->
-
 <header class="hero" id="home">
   <div class="hero-inner">
-
     <div>
       <span class="hero-tag">MOBILE PROGRAMMING · E-PORTFOLIO</span>
-
       <h1>SecondLife.</h1>
-
       <p class="hero-subtitle">Giving textbooks a second life.</p>
 
       <p class="hero-description">
@@ -634,7 +574,6 @@ footer strong {
 
     <aside class="profile-card">
       <div class="profile-circle">SH</div>
-
       <h3>Sarah Hanna</h3>
       <p class="profile-subtitle">Computer Science Student</p>
 
@@ -658,16 +597,12 @@ footer strong {
         Universiti Kebangsaan Malaysia
       </div>
     </aside>
-
   </div>
 </header>
 
 <main>
 
-<!-- ABOUT AND SDG -->
-
 <section id="about">
-
   <div class="section-label">About My Work</div>
   <h2>Technology with a meaningful purpose.</h2>
 
@@ -677,7 +612,6 @@ footer strong {
   </p>
 
   <div class="intro-grid">
-
     <article class="info-card">
       <h3>My Application: SecondLife</h3>
 
@@ -706,14 +640,10 @@ footer strong {
         learning materials.
       </p>
     </article>
-
   </div>
 </section>
 
-<!-- LABS -->
-
 <section id="labs">
-
   <div class="section-label">Coursework</div>
   <h2>Laboratory Activities</h2>
 
@@ -724,13 +654,9 @@ footer strong {
   </p>
 
   <div id="labList"></div>
-
 </section>
 
-<!-- PROJECTS -->
-
 <section id="projects">
-
   <div class="section-label">Application Development</div>
   <h2>Mobile Application Projects</h2>
 
@@ -740,15 +666,10 @@ footer strong {
   </p>
 
   <div id="projectList"></div>
-
 </section>
 
-<!-- REFLECTION -->
-
 <section class="reflection-section" id="reflection">
-
   <div class="reflection-inner">
-
     <div class="section-label">Looking Back</div>
     <h2>Reflection & Learning Journey</h2>
 
@@ -769,14 +690,10 @@ footer strong {
         through textbook reuse.
       </p>
     </div>
-
   </div>
 </section>
 
-<!-- SKILLS -->
-
 <section id="skills">
-
   <div class="section-label">What I Have Practised</div>
   <h2>Skills & Tech Stack</h2>
 
@@ -786,13 +703,9 @@ footer strong {
   </p>
 
   <div class="skills-grid" id="skillsList"></div>
-
 </section>
 
-<!-- RESOURCES -->
-
 <section id="resources">
-
   <div class="section-label">References & Credits</div>
   <h2>Resources & Acknowledgement</h2>
 
@@ -802,7 +715,6 @@ footer strong {
   </p>
 
   <ul class="resource-list">
-
     <li>
       <a href="https://developer.android.com/" target="_blank" rel="noopener">
         Android Developers
@@ -830,7 +742,6 @@ footer strong {
     <li>
       YouTube — Video demonstrations for Labs 1–5 and Projects 1–2.
     </li>
-
   </ul>
 
   <div class="acknowledgement">
@@ -842,12 +753,9 @@ footer strong {
       content and application work are reviewed by the student.
     </p>
   </div>
-
 </section>
 
 </main>
-
-<!-- FOOTER -->
 
 <footer>
   <strong>Sarah Hanna · A211516</strong>
@@ -902,7 +810,7 @@ const labs = [
 
 const projects = [
   {
-    label: "PROJECT 1 · LAB 4 + WORKING FEATURES",
+    label: "PROJECT 1 · BASIC APPLICATION",
     title: "SecondLife — Textbook Marketplace",
 
     problem: "University students often buy textbooks for one semester and leave them unused or throw them away. SecondLife is designed to help students list and browse pre-loved textbooks at affordable prices.",
@@ -911,10 +819,10 @@ const projects = [
 
     lessons: "Through Project 1, I learned how to combine the concepts from the earlier labs to develop a mobile application. I also gained experience designing screens and organising application features around a real-world problem.",
 
-    github: ""
+    github: "https://github.com/sarahannaa/A211516_Sarah_DrNorizal_Project1"
   },
   {
-    label: "PROJECT 2 · LAB 5 + ENHANCED FEATURES",
+    label: "PROJECT 2 · ENHANCED APPLICATION WITH ROOM",
     title: "SecondLife — Enhanced Application",
 
     problem: "SecondLife continues to address textbook waste by improving how students manage, discover and share pre-loved books through additional application features.",
@@ -923,7 +831,7 @@ const projects = [
 
     lessons: "Project 2 allowed me to build on my previous work and develop a more complete application. I gained a better understanding of integrating application features and managing data while improving the overall user experience.",
 
-    github: ""
+    github: "https://github.com/sarahannaa/A211516_Sarah_DrNorizal_Project2"
   }
 ];
 
@@ -947,13 +855,8 @@ function videoEmbed(id, title) {
 document.getElementById("labList").innerHTML =
   labs.map(lab => `
     <article class="lab-card">
-
-      <div class="lab-label">
-        LABORATORY ${lab.number}
-      </div>
-
+      <div class="lab-label">LABORATORY ${lab.number}</div>
       <h3>${lab.title}</h3>
-
       <p>${lab.desc}</p>
 
       ${videoEmbed(lab.video, lab.title)}
@@ -962,7 +865,6 @@ document.getElementById("labList").innerHTML =
         <strong>Reflection</strong>
         ${lab.reflection}
       </p>
-
     </article>
   `).join("");
 
@@ -971,13 +873,11 @@ document.getElementById("labList").innerHTML =
 document.getElementById("projectList").innerHTML =
   projects.map(project => `
     <article class="project-card">
-
       <span class="project-label">${project.label}</span>
 
       <h3>${project.title}</h3>
 
       <div class="project-grid">
-
         <div class="project-detail">
           <h4>Problem Statement</h4>
           <p>${project.problem}</p>
@@ -987,19 +887,20 @@ document.getElementById("projectList").innerHTML =
           <h4>Lessons Learned</h4>
           <p>${project.lessons}</p>
         </div>
-
       </div>
 
       <h4>Video Self Reflection (VSR)</h4>
 
       ${videoEmbed(project.video, project.title)}
 
-      ${
-        project.github
-          ? `<p><a class="btn btn-primary" href="${project.github}" target="_blank" rel="noopener">View on GitHub ↗</a></p>`
-          : `<p class="github-note"><strong>GitHub repository:</strong> To be added.</p>`
-      }
-
+      <p>
+        <a class="btn btn-primary"
+           href="${project.github}"
+           target="_blank"
+           rel="noopener">
+          View on GitHub ↗
+        </a>
+      </p>
     </article>
   `).join("");
 
