@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarah Norizal | Mobile Programming e-Portfolio</title>
+<style>
+:root{--ink:#12302c;--muted:#4d6a66;--teal:#00796b;--gold:#b7791f;--bg:#f2f6f5;--card:#fff;--line:#cfdedb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .5em}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+nav{position:sticky;top:0;z-index:10;background:var(--ink);display:flex;gap:4px;padding:0 12px;overflow-x:auto}
+nav a{color:#e6f2f0;text-decoration:none;padding:18px 14px;white-space:nowrap}
+nav a:hover{background:#1c4a44}
+section{max-width:980px;margin:0 auto;padding:56px 20px}
+header{background:var(--ink);color:#fff;padding:72px 20px 64px}
+header div{max-width:980px;margin:0 auto}
+header h1{font-size:clamp(2.2rem,6vw,3.6rem);margin-bottom:.2em}
+header p{max-width:60ch;color:#cfe3df}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin:20px 0;color:#fff}
+.meta span b{display:block;font-weight:600;color:#e3b865;font-size:.85rem}
+.sdg{border-left:4px solid var(--gold);padding:4px 16px;margin-top:24px;color:#fff;max-width:60ch}
+h2{font-size:2rem;border-bottom:2px solid var(--line);padding-bottom:.3em}
+.lab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.lab:last-child{border:0}
+.video{position:relative;aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.refl{color:var(--muted)}
+.refl b{color:var(--ink)}
+.proj{background:var(--card);border:2px solid var(--teal);border-radius:10px;padding:28px;margin:24px 0}
+.proj .video{margin:16px 0}
+.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;padding:10px 20px;border-radius:6px;font-weight:600}
+.btn:hover{background:#005b50}
+.shots{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.shots figure{margin:0;width:150px}
+.shots img{width:100%;border:1px solid var(--line);border-radius:6px}
+.shots figcaption{font-size:.85rem;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.tags li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px}
+footer{background:var(--ink);color:#cfe3df;padding:28px 20px;text-align:center}
+@media(max-width:700px){.lab{grid-template-columns:1fr}.proj{padding:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<!--
+HOW TO EDIT: only change the DATA block in the <script> at the bottom.
+1. Replace every VIDEO_ID with the part after "v=" in your YouTube link (watch?v=VIDEO_ID).
+2. Replace every YOUR-USERNAME in the GitHub links.
+3. Fill in programme, instructor and your own reflections.
+4. Screenshots: upload images to this repo, then list them like {src:"lab1-home.png", caption:"Lab 1 home screen"}.
+-->
+<nav aria-label="Main">
+<a href="#home">Home</a><a href="#labs">Labs</a><a href="#projects">Projects</a><a href="#reflection">Reflection</a><a href="#skills">Skills</a><a href="#resources">Resources</a>
+</nav>
+<header id="home">
+<div>
+<h1 id="name"></h1>
+<p id="intro"></p>
+<div class="meta" id="meta"></div>
+<p class="sdg" id="sdg"></p>
+</div>
+</header>
+<main>
+<section id="labs"><h2>Lab submissions</h2><div id="labList"></div></section>
+<section id="projects"><h2>Project submissions</h2><div id="projList"></div></section>
+<section id="reflection"><h2>Reflection and learning journey</h2><p id="reflText"></p></section>
+<section id="skills"><h2>Skills and tech stack</h2><ul class="tags" id="skillList"></ul></section>
+<section id="resources"><h2>Resources and references</h2><ul id="resList"></ul>
+<p><a class="btn" id="folderLink" href="#">All labs and projects on GitHub</a></p></section>
+</main>
+<footer id="foot"></footer>
+
+<script>
+// ===================== DATA: EDIT THIS PART ONLY =====================
+const DATA = {
+  name: "Sarah Norizal",
+  matric: "A211516",
+  programme: "YOUR PROGRAMME",
+  instructor: "YOUR INSTRUCTOR NAME",
+  intro: "I am a student learning to build Android apps with Kotlin and Jetpack Compose. My goal is to build apps that solve real problems on campus and finish the course able to design, store data for, and connect an app on my own.",
+  sdg: "SDG 12: Responsible Consumption and Production, because pre-loved books should get a second life with another student instead of ending up in the bin.",
+  githubFolder: "https://github.com/YOUR-USERNAME",
+  labs: [
+    {title:"Lab 1: UI", desc:"First screens built with Jetpack Compose layouts, text and images.", video:"VIDEO_ID",
+     reflection:"EDIT: What did you build, what was hard, what did you learn?", shots:[]},
+    {title:"Lab 2: Interaction", desc:"Buttons, text input and state that reacts to the user.", video:"VIDEO_ID",
+     reflection:"EDIT: What did you build, what was hard, what did you learn?", shots:[]},
+    {title:"Lab 3: Material Design", desc:"Themes, colours and Material 3 components.", video:"VIDEO_ID",
+     reflection:"EDIT: What did you build, what was hard, what did you learn?", shots:[]},
+    {title:"Lab 4: Navigation", desc:"Moving between several screens with Navigation Compose.", video:"VIDEO_ID",
+     reflection:"EDIT: What did you build, what was hard, what did you learn?", shots:[]},
+    {title:"Lab 5: Room", desc:"A local database with an entity, DAO, repository and ViewModel.", video:"VIDEO_ID",
+     reflection:"EDIT: What did you build, what was hard, what did you learn?", shots:[]}
+  ],
+  projects: [
+    {title:"Project 1: SecondLife", problem:"Students buy books for one semester and then throw them away. SecondLife is a multi-screen app where students list and browse pre-loved books.",
+     video:"VIDEO_ID", github:"https://github.com/YOUR-USERNAME/A211516_Sarah_Norizal_INSTRUCTOR_Project1",
+     lessons:"EDIT: What did you learn from Project 1, and what feedback did you get in the Q&A?", shots:[]},
+    {title:"Project 2: SecondLife (connected)", problem:"Students still need an easy way to add book details and share books with others nearby. Project 2 adds a saved book list, live book data, GPS pickup and a community shelf.",
+     video:"VIDEO_ID", github:"https://github.com/YOUR-USERNAME/A211516_Sarah_Norizal_INSTRUCTOR_Project2",
+     lessons:"I learned how Room, Retrofit, GPS and Firestore each handle data in a different place: the phone, the internet and the cloud. The hardest part was keeping the ViewModel state in sync across screens. EDIT: add your own example.", shots:[]}
+  ],
+  reflection: "EDIT (3 to 4 sentences): Describe how you grew from Lab 1 to Project 2, one real challenge you solved, and how your app supports SDG 12.",
+  skills: ["Kotlin","Jetpack Compose","Navigation Compose","ViewModel","Room","Retrofit","Firebase Firestore","Fused Location (GPS)","Git and GitHub"],
+  resources: [
+    "Open Library API (openlibrary.org), used to fetch book titles by ISBN",
+    "Libraries: Room, Retrofit, Gson, Firebase Firestore, Google Play Services Location",
+    "AI assistance: Claude (Anthropic) helped with coding explanations and documentation. I tested and can explain all the code."
+  ]
+};
+// ======================================================================
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const video = (id, title) => `<div class="video"><iframe src="https://www.youtube.com/embed/${esc(id)}" title="${esc(title)} video" allowfullscreen loading="lazy"></iframe></div>`;
+const shots = list => list.length ? `<div class="shots">${list.map(s => `<figure><img src="${esc(s.src)}" alt="${esc(s.caption)}"><figcaption>${esc(s.caption)}</figcaption></figure>`).join("")}</div>` : "";
+
+document.title = DATA.name + " | Mobile Programming e-Portfolio";
+$("name").textContent = DATA.name;
+$("intro").textContent = DATA.intro;
+$("meta").innerHTML = [["Matric No.",DATA.matric],["Programme",DATA.programme],["Instructor",DATA.instructor]]
+  .map(([k,v]) => `<span><b>${k}</b>${esc(v)}</span>`).join("");
+$("sdg").textContent = DATA.sdg;
+
+$("labList").innerHTML = DATA.labs.map(l => `
+  <article class="lab"><div>${video(l.video, l.title)}</div>
+  <div><h3>${esc(l.title)}</h3><p>${esc(l.desc)}</p>
+  <p class="refl"><b>Reflection.</b> ${esc(l.reflection)}</p>${shots(l.shots)}</div></article>`).join("");
+
+$("projList").innerHTML = DATA.projects.map(p => `
+  <article class="proj"><h3>${esc(p.title)}</h3>
+  <p><b>Problem.</b> ${esc(p.problem)}</p>${video(p.video, p.title)}${shots(p.shots)}
+  <p class="refl"><b>Lessons learned.</b> ${esc(p.lessons)}</p>
+  <a class="btn" href="${esc(p.github)}">View on GitHub</a></article>`).join("");
+
+$("reflText").textContent = DATA.reflection;
+$("skillList").innerHTML = DATA.skills.map(s => `<li>${esc(s)}</li>`).join("");
+$("resList").innerHTML = DATA.resources.map(r => `<li>${esc(r)}</li>`).join("");
+$("folderLink").href = DATA.githubFolder;
+$("foot").textContent = `${DATA.name} | ${DATA.matric} | ${new Date().getFullYear()}`;
+</script>
+</body>
+</html>
