@@ -211,8 +211,6 @@ nav {
     margin-bottom: 15px;
 }
 
-/* SDG */
-
 .sdg-card {
     margin-top: 25px;
     background: var(--teal-light);
@@ -303,7 +301,7 @@ nav {
     margin-bottom: 5px;
 }
 
-/* PROJECTS */
+/* PROJECTS - TWO COLUMNS */
 
 .project-grid {
     display: grid;
@@ -408,11 +406,13 @@ nav {
     border: 1px solid var(--border);
     border-radius: 15px;
     padding: 20px;
+    box-shadow: var(--shadow);
 }
 
 .resource h3 {
     color: var(--teal-dark);
     margin-bottom: 7px;
+    font-size: 17px;
 }
 
 .resource p {
@@ -425,6 +425,11 @@ nav {
     color: var(--teal);
     font-weight: 700;
     font-size: 13px;
+}
+
+.resource a:hover {
+    color: var(--teal-dark);
+    text-decoration: underline;
 }
 
 /* FOOTER */
@@ -603,8 +608,6 @@ footer p {
 
     <div class="lab-grid">
 
-        <!-- LAB 1 -->
-
         <article class="lab-card">
             <span class="lab-number">LAB 01</span>
             <h3>Introduction to Android Development</h3>
@@ -633,8 +636,6 @@ footer p {
             </div>
         </article>
 
-        <!-- LAB 2 -->
-
         <article class="lab-card">
             <span class="lab-number">LAB 02</span>
             <h3>User Interface and Interaction</h3>
@@ -661,8 +662,6 @@ footer p {
                 </p>
             </div>
         </article>
-
-        <!-- LAB 3 -->
 
         <article class="lab-card">
             <span class="lab-number">LAB 03</span>
@@ -691,8 +690,6 @@ footer p {
             </div>
         </article>
 
-        <!-- LAB 4 -->
-
         <article class="lab-card">
             <span class="lab-number">LAB 04</span>
             <h3>Navigation in Android</h3>
@@ -719,8 +716,6 @@ footer p {
                 </p>
             </div>
         </article>
-
-        <!-- LAB 5 -->
 
         <article class="lab-card">
             <span class="lab-number">LAB 05</span>
@@ -992,27 +987,15 @@ footer p {
     <div class="section-heading">
         <span class="tag">LEARNING MATERIALS</span>
         <h2>Resources</h2>
-        <p>Useful references for Android development.</p>
+        <p>Documentation, tools and APIs used throughout my projects.</p>
     </div>
 
     <div class="resources-grid">
 
         <div class="resource">
-            <h3>Android Developers</h3>
+            <h3>Android Developers – Jetpack Compose</h3>
             <p>
-                Official documentation and learning materials
-                for Android application development.
-            </p>
-            <a href="https://developer.android.com/"
-               target="_blank" rel="noopener">
-                Visit Website →
-            </a>
-        </div>
-
-        <div class="resource">
-            <h3>Jetpack Compose</h3>
-            <p>
-                Documentation and tutorials for building
+                Official documentation for building modern
                 Android user interfaces.
             </p>
             <a href="https://developer.android.com/compose"
@@ -1022,10 +1005,10 @@ footer p {
         </div>
 
         <div class="resource">
-            <h3>Android Room</h3>
+            <h3>Room</h3>
             <p>
-                Official guide to using Room as a local
-                database solution.
+                Documentation for local database storage
+                and data management in Android.
             </p>
             <a href="https://developer.android.com/training/data-storage/room"
                target="_blank" rel="noopener">
@@ -1034,14 +1017,62 @@ footer p {
         </div>
 
         <div class="resource">
-            <h3>GitHub</h3>
+            <h3>Navigation Compose</h3>
             <p>
-                Platform used to store and manage my
-                SecondLife project source code.
+                Guide to implementing navigation between
+                screens in Jetpack Compose.
             </p>
-            <a href="https://github.com/sarahannaa"
+            <a href="https://developer.android.com/develop/ui/compose/navigation"
                target="_blank" rel="noopener">
-                Visit My GitHub →
+                Visit Website →
+            </a>
+        </div>
+
+        <div class="resource">
+            <h3>Retrofit</h3>
+            <p>
+                Documentation for making HTTP API requests
+                in Android applications.
+            </p>
+            <a href="https://square.github.io/retrofit/"
+               target="_blank" rel="noopener">
+                Visit Website →
+            </a>
+        </div>
+
+        <div class="resource">
+            <h3>Open Library Search API</h3>
+            <p>
+                API documentation for searching book information
+                and bibliographic data.
+            </p>
+            <a href="https://openlibrary.org/dev/docs/api/search"
+               target="_blank" rel="noopener">
+                Visit Website →
+            </a>
+        </div>
+
+        <div class="resource">
+            <h3>Firebase Firestore</h3>
+            <p>
+                Documentation for using Firebase Cloud Firestore
+                to store and manage data.
+            </p>
+            <a href="https://firebase.google.com/docs/firestore"
+               target="_blank" rel="noopener">
+                Visit Website →
+            </a>
+        </div>
+
+        <div class="resource">
+            <h3>Google Play Services Location</h3>
+            <p>
+                Documentation for location services using
+                the Fused Location Provider.
+            </p>
+            <a href="https://developers.google.com/location-context/fused-location-provider"
+               target="_blank" rel="noopener">
+                Visit Website →
             </a>
         </div>
 
@@ -1056,7 +1087,7 @@ footer p {
     <p>Universiti Kebangsaan Malaysia</p>
     <p>Mobile Programming e-Portfolio | 2026</p>
     <br>
-    <p>Designed with ♡ using HTML, CSS & JavaScript</p>
+    <p>Designed with ♡ using HTML & CSS</p>
 </footer>
 
 </body>
