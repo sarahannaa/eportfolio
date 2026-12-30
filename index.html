@@ -68,7 +68,7 @@ footer{text-align:center;padding:35px 20px;background:#D8F0EF;border-top:3px sol
 </style>
 </head>
 <body>
-
+ 
 <!-- NAVIGATION -->
 <nav aria-label="Main navigation">
   <a href="#home">Home</a>
@@ -78,7 +78,7 @@ footer{text-align:center;padding:35px 20px;background:#D8F0EF;border-top:3px sol
   <a href="#skills">Skills</a>
   <a href="#resources">Resources</a>
 </nav>
-
+ 
 <!-- HOMEPAGE -->
 <header class="hero" id="home">
 <div class="hero-inner">
@@ -104,7 +104,7 @@ footer{text-align:center;padding:35px 20px;background:#D8F0EF;border-top:3px sol
   </aside>
 </div>
 </header>
-
+ 
 <main>
 <!-- LABS -->
 <section id="labs">
@@ -113,7 +113,7 @@ footer{text-align:center;padding:35px 20px;background:#D8F0EF;border-top:3px sol
 <p class="section-intro">My practical learning journey from Lab 1 to Lab 5. Each laboratory helped me develop a different part of Android application development.</p>
 <div id="labList"></div>
 </section>
-
+ 
 <!-- PROJECTS -->
 <section id="projects">
 <div class="section-label">Application Development</div>
@@ -121,7 +121,7 @@ footer{text-align:center;padding:35px 20px;background:#D8F0EF;border-top:3px sol
 <p class="section-intro">From a working prototype to an enhanced mobile application. Both projects focus on the development of SecondLife.</p>
 <div id="projectList"></div>
 </section>
-
+ 
 <!-- REFLECTION -->
 <section class="reflection-section" id="reflection">
 <div class="reflection-inner">
@@ -134,7 +134,7 @@ footer{text-align:center;padding:35px 20px;background:#D8F0EF;border-top:3px sol
 <h4>SDG 12</h4><p>A fair suggested price and an estimate of paper reused encourage students to pass textbooks on instead of throwing them away.</p></div>
 </div>
 </section>
-
+ 
 <!-- SKILLS -->
 <section id="skills">
 <div class="section-label">What I Have Practised</div>
@@ -142,7 +142,7 @@ footer{text-align:center;padding:35px 20px;background:#D8F0EF;border-top:3px sol
 <p class="section-intro">Technologies and concepts explored throughout my Mobile Programming learning journey.</p>
 <div class="skills-grid" id="skillsList"></div>
 </section>
-
+ 
 <!-- RESOURCES -->
 <section id="resources">
 <div class="section-label">References & Credits</div>
@@ -162,7 +162,7 @@ footer{text-align:center;padding:35px 20px;background:#D8F0EF;border-top:3px sol
 </div>
 </section>
 </main>
-
+ 
 <!-- FOOTER -->
 <footer>
   <strong>Sarah Hanna · A211516</strong>
@@ -170,7 +170,7 @@ footer{text-align:center;padding:35px 20px;background:#D8F0EF;border-top:3px sol
   <p>Universiti Kebangsaan Malaysia</p>
   <p>© <span id="year"></span> Sarah Hanna. All rights reserved.</p>
 </footer>
-
+ 
 <script>
 /* LAB DATA */
 const labs = [
@@ -252,7 +252,7 @@ const labs = [
   ]
  }
 ];
-
+ 
 /* PROJECT DATA */
 const projects = [
  {
@@ -340,7 +340,7 @@ const projects = [
   ]
  }
 ];
-
+ 
 /* HELPERS */
 function videoEmbed(id, title) {
   return `<div class="video"><iframe src="https://www.youtube.com/embed/${id}" title="${title} video" loading="lazy" allowfullscreen></iframe></div>`;
@@ -348,7 +348,7 @@ function videoEmbed(id, title) {
 function screenshots(list) {
   return `<div class="shots">${list.map(([src, label]) => `<figure><a href="${src}" target="_blank"><img src="${src}" alt="${label}" loading="lazy"></a><figcaption>${label}</figcaption></figure>`).join("")}</div>`;
 }
-
+ 
 /* DISPLAY LABS */
 document.getElementById("labList").innerHTML = labs.map(lab => `
   <article class="lab-card">
@@ -359,7 +359,7 @@ document.getElementById("labList").innerHTML = labs.map(lab => `
     ${videoEmbed(lab.video, lab.title)}
     <p class="reflection"><strong>Reflection</strong>${lab.reflection}</p>
   </article>`).join("");
-
+ 
 /* DISPLAY PROJECTS */
 document.getElementById("projectList").innerHTML = projects.map(project => `
   <article class="project-card">
@@ -373,13 +373,14 @@ document.getElementById("projectList").innerHTML = projects.map(project => `
     ${videoEmbed(project.video, project.title)}
     <p><a class="btn" href="${project.github}" target="_blank" rel="noopener noreferrer">View on GitHub</a></p>
   </article>`).join("");
-
+ 
 /* SKILLS */
 const skills = [["Kotlin", "Programming language for Android development."], ["Jetpack Compose", "Building declarative user interfaces."], ["Material Design 3", "Consistent design and UI components."], ["Navigation Compose", "Moving between application screens."], ["Room Database", "Local data persistence."], ["ViewModel", "Managing UI-related application data."], ["DAO & Repository", "Organising database operations."], ["Android Studio", "Android development environment."], ["Git & GitHub", "Version control and code repositories."]];
 document.getElementById("skillsList").innerHTML = skills.map(skill => `
   <article class="skill-card"><h3>${skill[0]}</h3><p>${skill[1]}</p></article>`).join("");
-
+ 
 document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
+ 
