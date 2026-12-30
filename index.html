@@ -1,544 +1,75 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sarah Hanna | SecondLife e-Portfolio</title>
-
 <style>
-:root {
-  --ink: #376873;
-  --muted: #78999D;
-  --teal: #78B9BF;
-  --pink: #E9B6CC;
-  --bg: #FFF9FB;
-  --white: #FFFFFF;
-  --line: #EADFE5;
-  --soft-pink: #FFF0F5;
-  --soft-teal: #E5F4F2;
-}
-
-* { box-sizing: border-box; }
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 85px;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.7;
-  color: var(--ink);
-  background: var(--bg);
-}
-
-a { color: #589DA5; }
-
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 14px 20px;
-  background: rgba(216,240,239,.97);
-  box-shadow: 0 3px 15px rgba(55,104,115,.08);
-  backdrop-filter: blur(10px);
-}
-
-nav a {
-  text-decoration: none;
-  color: var(--ink);
-  font-size: .92rem;
-  font-weight: 600;
-  padding: 8px 15px;
-  border-radius: 30px;
-  transition: .2s;
-}
-
-nav a:hover {
-  background: var(--soft-pink);
-  color: #B77994;
-}
-
-section {
-  max-width: 1100px;
-  margin: auto;
-  padding: 75px 25px;
-}
-
-.section-label {
-  color: #C47F9D;
-  text-transform: uppercase;
-  font-size: .78rem;
-  font-weight: 700;
-  letter-spacing: 2px;
-  margin-bottom: 8px;
-}
-
-h1, h2, h3 {
-  font-family: Georgia, "Times New Roman", serif;
-  line-height: 1.25;
-}
-
-h2 {
-  font-size: clamp(2rem,4vw,2.6rem);
-  margin: 0 0 10px;
-  color: var(--ink);
-}
-
-.section-intro {
-  color: var(--muted);
-  max-width: 680px;
-  margin-bottom: 35px;
-}
-
-/* HOMEPAGE */
-
-.hero {
-  background: linear-gradient(125deg,#D8F0EF,#C5E7E7,#F9DCE8);
-  padding: 75px 25px;
-}
-
-.hero-inner {
-  max-width: 1100px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 45px;
-  align-items: center;
-}
-
-.hero-tag {
-  display: inline-block;
-  padding: 7px 15px;
-  border-radius: 30px;
-  background: rgba(255,255,255,.65);
-  color: #B77994;
-  font-size: .8rem;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
-
-.hero h1 {
-  font-size: clamp(3rem,7vw,5rem);
-  margin: 18px 0 8px;
-  color: #376873;
-}
-
-.hero-subtitle {
-  font-size: 1.3rem;
-  color: #589DA5;
-  font-weight: 600;
-  margin-top: 0;
-}
-
-.hero-description {
-  max-width: 620px;
-  color: #557D84;
-}
-
-.hero-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 25px;
-}
-
-.btn {
-  display: inline-block;
-  padding: 12px 22px;
-  border-radius: 30px;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: .9rem;
-  transition: .2s;
-}
-
-.btn-primary {
-  background: #589DA5;
-  color: white;
-}
-
-.btn-secondary {
-  background: white;
-  color: #589DA5;
-  border: 1px solid var(--line);
-}
-
-.btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 5px 14px rgba(55,104,115,.13);
-}
-
-/* SDG CARD */
-
-.sdg-home {
-  margin-top: 28px;
-  padding: 22px 25px;
-  border-radius: 18px;
-  background: rgba(255,255,255,.65);
-  border: 1px solid rgba(255,255,255,.8);
-}
-
-.sdg-home strong {
-  color: #B77994;
-  display: block;
-  margin-bottom: 5px;
-}
-
-.sdg-home p {
-  margin: 0;
-  color: #557D84;
-}
-
-/* PROFILE */
-
-.profile-card {
-  background: rgba(255,255,255,.85);
-  border: 1px solid white;
-  border-radius: 25px;
-  padding: 30px;
-  box-shadow: 0 12px 35px rgba(55,104,115,.09);
-}
-
-.profile-circle {
-  width: 75px;
-  height: 75px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: linear-gradient(135deg,#78B9BF,#F9DCE8);
-  color: white;
-  font-size: 1.5rem;
-  font-weight: bold;
-  margin-bottom: 15px;
-}
-
-.profile-card h3 {
-  font-size: 1.35rem;
-  margin: 0 0 5px;
-}
-
-.profile-subtitle {
-  color: var(--muted);
-  margin-top: 0;
-}
-
-.profile-detail {
-  border-top: 1px solid var(--line);
-  padding: 10px 0;
-  font-size: .9rem;
-}
-
-.profile-detail strong {
-  display: block;
-  color: #C47F9D;
-  font-size: .76rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-/* LABORATORY CARDS */
-
-#labs { max-width: 1500px; }
-
-#labList {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 24px;
-  margin-top: 30px;
-  align-items: stretch;
-}
-
-.lab-card {
-  display: flex;
-  flex-direction: column;
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 28px;
-  box-shadow: 0 5px 18px rgba(55,104,115,.05);
-  transition: .2s;
-}
-
-.lab-card:hover,
-.skill-card:hover,
-.project-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 25px rgba(55,104,115,.10);
-}
-
-.lab-label {
-  color: #A33C59;
-  font-size: .8rem;
-  letter-spacing: 1.5px;
-  font-weight: bold;
-  text-transform: uppercase;
-  margin-bottom: 14px;
-}
-
-.lab-card h3 {
-  font-family: Arial, sans-serif;
-  font-size: 1.4rem;
-  margin: 0 0 12px;
-  color: #292929;
-}
-
-.lab-card > p {
-  color: #78999D;
-  font-size: .95rem;
-  margin: 8px 0;
-}
-
-/* YOUTUBE VIDEOS */
-
-.video {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  margin: 16px 0;
-  overflow: hidden;
-  border-radius: 12px;
-  background: #E5F4F2;
-}
-
-.video iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-.lab-card .reflection {
-  background: transparent;
-  border: none;
-  padding: 0;
-  margin-top: 12px !important;
-  color: #78999D;
-  font-size: .94rem;
-}
-
-.lab-card .reflection strong {
-  display: block;
-  font-size: 1.1rem;
-  color: #292929;
-  margin-bottom: 8px;
-}
-
-/* PROJECTS */
-
-#projectList {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 25px;
-  align-items: start;
-}
-
-.project-card {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 23px;
-  padding: 28px;
-  margin: 0;
-  height: 100%;
-  box-shadow: 0 5px 18px rgba(55,104,115,.05);
-  transition: .2s;
-}
-
-.project-label {
-  display: inline-block;
-  background: var(--soft-pink);
-  color: #B77994;
-  padding: 6px 13px;
-  border-radius: 20px;
-  font-size: .76rem;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
-
-.project-card h3 {
-  font-size: 1.55rem;
-  margin: 15px 0;
-}
-
-.project-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 15px;
-  margin: 20px 0;
-}
-
-.project-detail {
-  background: #F5FBFA;
-  padding: 20px;
-  border-radius: 15px;
-}
-
-.project-detail h4 {
-  margin: 0 0 8px;
-  color: #589DA5;
-}
-
-.project-detail p {
-  margin: 0;
-  color: var(--muted);
-  font-size: .94rem;
-}
-
-.github-note {
-  color: var(--muted);
-  font-size: .9rem;
-  margin-top: 18px;
-}
-
-/* REFLECTION */
-
-.reflection-section {
-  background: linear-gradient(120deg,#E5F4F2,#FFF0F5);
-  max-width: none;
-}
-
-.reflection-inner {
-  max-width: 1050px;
-  margin: auto;
-}
-
-.reflection-box {
-  background: rgba(255,255,255,.8);
-  border-radius: 22px;
-  padding: 32px;
-  border: 1px solid white;
-  font-size: 1.05rem;
-}
-
-/* SKILLS */
-
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 18px;
-  margin-top: 30px;
-}
-
-.skill-card {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 23px;
-  transition: .2s;
-}
-
-.skill-card h3 {
-  font-size: 1.15rem;
-  margin: 0 0 8px;
-}
-
-.skill-card p {
-  color: var(--muted);
-  font-size: .9rem;
-  margin: 0;
-}
-
-/* RESOURCES */
-
-.resource-list {
-  list-style: none;
-  padding: 0;
-  margin-top: 25px;
-}
-
-.resource-list li {
-  padding: 15px 18px;
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  margin: 10px 0;
-}
-
-.resource-list a {
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.resource-list a:hover { text-decoration: underline; }
-
-.acknowledgement {
-  background: var(--soft-pink);
-  border-radius: 16px;
-  padding: 22px;
-  margin-top: 25px;
-}
-
-/* FOOTER */
-
-footer {
-  text-align: center;
-  padding: 35px 20px;
-  background: #D8F0EF;
-  border-top: 3px solid #F9DCE8;
-  color: #557D84;
-}
-
-footer strong { color: #376873; }
-
-/* RESPONSIVE DESIGN */
-
-@media(max-width:1000px) {
-  #labList {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-  }
-}
-
-@media(max-width:768px) {
-  #projectList { grid-template-columns: 1fr; }
-
-  .hero-inner {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media(max-width:750px) {
-  nav {
-    justify-content: flex-start;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-  }
-
-  .hero { padding: 60px 22px; }
-
-  .skills-grid { grid-template-columns: repeat(2,1fr); }
-
-  .project-card { padding: 22px; }
-}
-
-@media(max-width:650px) {
-  #labList { grid-template-columns: 1fr; }
-  .lab-card { padding: 22px; }
-}
-
-@media(max-width:450px) {
-  .skills-grid { grid-template-columns: 1fr; }
-  section { padding: 55px 18px; }
-  .hero h1 { font-size: 3rem; }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  html { scroll-behavior: auto; }
-  * { transition: none !important; }
-}
+:root{--ink:#376873;--muted:#78999D;--line:#EADFE5;--soft-pink:#FFF0F5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;line-height:1.7;color:var(--ink);background:#FFF9FB}
+a{color:#589DA5}
+nav{position:sticky;top:0;z-index:100;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:14px 20px;background:rgba(216,240,239,.97);box-shadow:0 3px 15px rgba(55,104,115,.08)}
+nav a{text-decoration:none;color:var(--ink);font-size:.92rem;font-weight:600;padding:8px 15px;border-radius:30px}
+nav a:hover{background:var(--soft-pink);color:#B77994}
+section{max-width:1100px;margin:auto;padding:75px 25px}
+.section-label{color:#C47F9D;text-transform:uppercase;font-size:.78rem;font-weight:700;letter-spacing:2px;margin-bottom:8px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.25}
+h2{font-size:clamp(2rem,4vw,2.6rem);margin:0 0 10px}
+.section-intro{color:var(--muted);max-width:680px;margin-bottom:35px}
+.hero{background:linear-gradient(125deg,#D8F0EF,#C5E7E7,#F9DCE8);padding:75px 25px}
+.hero-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1.4fr 1fr;gap:45px;align-items:center}
+.hero-tag,.project-label{display:inline-block;padding:7px 15px;border-radius:30px;background:var(--soft-pink);color:#B77994;font-size:.8rem;font-weight:bold;letter-spacing:1px}
+.hero h1{font-size:clamp(3rem,7vw,5rem);margin:18px 0 8px}
+.hero-subtitle{font-size:1.3rem;color:#589DA5;font-weight:600;margin-top:0}
+.hero-description{max-width:620px;color:#557D84}
+.btn{display:inline-block;padding:12px 22px;border-radius:30px;text-decoration:none;font-weight:bold;font-size:.9rem;background:#589DA5;color:white}
+.sdg-home{margin-top:28px;padding:22px 25px;border-radius:18px;background:rgba(255,255,255,.65)}
+.sdg-home strong{color:#B77994;display:block}
+.sdg-home p{margin:0;color:#557D84}
+.profile-card{background:rgba(255,255,255,.85);border-radius:25px;padding:30px;box-shadow:0 12px 35px rgba(55,104,115,.09)}
+.profile-circle{width:75px;height:75px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#78B9BF,#F9DCE8);color:white;font-size:1.5rem;font-weight:bold}
+.profile-subtitle{color:var(--muted);margin-top:0}
+.profile-detail{border-top:1px solid var(--line);padding:10px 0;font-size:.9rem}
+.profile-detail strong{display:block;color:#C47F9D;font-size:.76rem;text-transform:uppercase;letter-spacing:1px}
+#labs{max-width:1500px}
+#labList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px}
+#projectList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}
+.lab-card,.project-card,.skill-card{min-width:0;background:white;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 5px 18px rgba(55,104,115,.05);transition:.2s}
+.lab-card:hover,.project-card:hover,.skill-card:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(55,104,115,.10)}
+.lab-label{color:#A33C59;font-size:.8rem;letter-spacing:1.5px;font-weight:bold}
+.lab-card h3{font-family:Arial,sans-serif;font-size:1.4rem;color:#292929}
+.lab-card p{color:var(--muted);font-size:.95rem}
+.lab-card .reflection strong{display:block;font-size:1.1rem;color:#292929}
+.shots{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px}
+.shots figure{margin:0;flex:0 0 150px}
+.shots img{width:100%;border:1px solid var(--line);border-radius:12px}
+.shots figcaption{font-size:.8rem;text-align:center;color:var(--ink)}
+.video{aspect-ratio:16/9;margin:16px 0}
+.video iframe{width:100%;height:100%;border:0;border-radius:12px}
+.project-detail{background:#F5FBFA;padding:20px;border-radius:15px;margin:15px 0}
+.project-detail h4{margin:0 0 8px;color:#589DA5}
+.project-detail p{margin:0;color:var(--muted);font-size:.94rem}
+.reflection-section{background:linear-gradient(120deg,#E5F4F2,#FFF0F5);max-width:none}
+.reflection-inner{max-width:1050px;margin:auto}
+.reflection-box{background:rgba(255,255,255,.8);border-radius:22px;padding:32px}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.skill-card p{color:var(--muted);font-size:.9rem;margin:0}
+.resource-list{list-style:none;padding:0}
+.resource-list li{padding:15px 18px;background:white;border:1px solid var(--line);border-radius:12px;margin:10px 0}
+.acknowledgement{background:var(--soft-pink);border-radius:16px;padding:22px}
+footer{text-align:center;padding:35px 20px;background:#D8F0EF;border-top:3px solid #F9DCE8;color:#557D84}
+@media(max-width:1000px){#labList{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:768px){#projectList,.hero-inner{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:750px){nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}.skills-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){#labList{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:450px){.skills-grid{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
 
 <!-- NAVIGATION -->
-
 <nav aria-label="Main navigation">
   <a href="#home">Home</a>
   <a href="#labs">Labs</a>
@@ -549,246 +80,90 @@ footer strong { color: #376873; }
 </nav>
 
 <!-- HOMEPAGE -->
-
 <header class="hero" id="home">
-
-  <div class="hero-inner">
-
-    <div>
-
-      <span class="hero-tag">MOBILE PROGRAMMING · E-PORTFOLIO</span>
-
-      <h1>SecondLife.</h1>
-
-      <p class="hero-subtitle">Giving textbooks a second life.</p>
-
-      <p class="hero-description">
-        I am Sarah Hanna, a Computer Science student at
-        Universiti Kebangsaan Malaysia. This portfolio documents
-        my journey in mobile application development through
-        laboratory activities and the development of SecondLife.
-      </p>
-
-      <div class="hero-buttons">
-        <a href="#labs" class="btn btn-primary">
-          Explore My Work →
-        </a>
-      </div>
-
-      <div class="sdg-home">
-        <strong>SDG 12: Responsible Consumption and Production</strong>
-        <p>
-          SecondLife encourages students to reuse pre-loved
-          textbooks, reduce waste and give learning materials
-          a second life instead of leaving them unused or
-          throwing them away.
-        </p>
-      </div>
-
+<div class="hero-inner">
+  <div>
+    <span class="hero-tag">MOBILE PROGRAMMING · E-PORTFOLIO</span>
+    <h1>SecondLife.</h1>
+    <p class="hero-subtitle">Giving textbooks a second life.</p>
+    <p class="hero-description">I am Sarah Hanna, a Computer Science student at Universiti Kebangsaan Malaysia. This portfolio documents my journey in mobile application development through laboratory activities and the development of SecondLife.</p>
+    <a href="#labs" class="btn">Explore My Work →</a>
+    <div class="sdg-home">
+      <strong>SDG 12: Responsible Consumption and Production</strong>
+      <p>SecondLife encourages students to reuse pre-loved textbooks, reduce waste and give learning materials a second life instead of leaving them unused or throwing them away.</p>
     </div>
-
-    <aside class="profile-card">
-
-      <div class="profile-circle">SH</div>
-
-      <h3>Sarah Hanna</h3>
-      <p class="profile-subtitle">Computer Science Student</p>
-
-      <div class="profile-detail">
-        <strong>Matric</strong>
-        A211516
-      </div>
-
-      <div class="profile-detail">
-        <strong>Programme</strong>
-        Bachelor of Computer Science with Honours
-      </div>
-
-      <div class="profile-detail">
-        <strong>Instructor</strong>
-        Dr Norizal
-      </div>
-
-      <div class="profile-detail">
-        <strong>University</strong>
-        Universiti Kebangsaan Malaysia
-      </div>
-
-    </aside>
-
   </div>
-
+  <aside class="profile-card">
+    <div class="profile-circle">SH</div>
+    <h3>Sarah Hanna</h3>
+    <p class="profile-subtitle">Computer Science Student</p>
+    <div class="profile-detail"><strong>Matric</strong>A211516</div>
+    <div class="profile-detail"><strong>Programme</strong>Bachelor of Computer Science with Honours</div>
+    <div class="profile-detail"><strong>Instructor</strong>Dr Norizal</div>
+    <div class="profile-detail"><strong>University</strong>Universiti Kebangsaan Malaysia</div>
+  </aside>
+</div>
 </header>
 
 <main>
-
 <!-- LABS -->
-
 <section id="labs">
-
-  <div class="section-label">Coursework</div>
-  <h2>Laboratory Activities</h2>
-
-  <p class="section-intro">
-    My practical learning journey from Lab 1 to Lab 5.
-    Each laboratory helped me develop a different part
-    of Android application development.
-  </p>
-
-  <div id="labList"></div>
-
+<div class="section-label">Coursework</div>
+<h2>Laboratory Activities</h2>
+<p class="section-intro">My practical learning journey from Lab 1 to Lab 5. Each laboratory helped me develop a different part of Android application development.</p>
+<div id="labList"></div>
 </section>
 
 <!-- PROJECTS -->
-
 <section id="projects">
-
-  <div class="section-label">Application Development</div>
-  <h2>Mobile Application Projects</h2>
-
-  <p class="section-intro">
-    From a working prototype to an enhanced mobile application.
-    Both projects focus on the development of SecondLife.
-  </p>
-
-  <div id="projectList"></div>
-
+<div class="section-label">Application Development</div>
+<h2>Mobile Application Projects</h2>
+<p class="section-intro">From a working prototype to an enhanced mobile application. Both projects focus on the development of SecondLife.</p>
+<div id="projectList"></div>
 </section>
 
 <!-- REFLECTION -->
-
 <section class="reflection-section" id="reflection">
-
-  <div class="reflection-inner">
-
-    <div class="section-label">Looking Back</div>
-    <h2>Reflection & Learning Journey</h2>
-
-    <p class="section-intro">
-      Looking back on my development throughout this course.
-    </p>
-
-    <div class="reflection-box">
-      <p>
-        Throughout this course, I progressed from learning basic
-        Jetpack Compose layouts to developing SecondLife as a
-        mobile application. I learned about user interface design,
-        interaction, Material Design, navigation and database
-        integration. Although I faced challenges while developing
-        the application, solving them helped improve my programming
-        and problem-solving skills. Most importantly, SecondLife
-        reflects SDG 12 by encouraging responsible consumption
-        through textbook reuse.
-      </p>
-    </div>
-
-  </div>
+<div class="reflection-inner">
+<div class="section-label">Looking Back</div>
+<h2>Reflection & Learning Journey</h2>
+<p class="section-intro">Looking back on my development throughout this course.</p>
+<div class="reflection-box">
+<h4>How the app grew</h4><p>SecondLife started as a single home screen in Lab 1. I then added search input, a consistent theme, navigation from book details to confirmation, and local storage with Room. Project 1 joined these into one journey with chat and a price calculator. Project 2 added ISBN search, location and a shared community shelf.</p>
+<h4>What I would improve</h4><p>Make search and categories filter the list, give each book its own cover image, prevent duplicate community posts and show pickup places by name.</p>
+<h4>SDG 12</h4><p>A fair suggested price and an estimate of paper reused encourage students to pass textbooks on instead of throwing them away.</p></div>
+</div>
 </section>
 
 <!-- SKILLS -->
-
 <section id="skills">
-
-  <div class="section-label">What I Have Practised</div>
-  <h2>Skills & Tech Stack</h2>
-
-  <p class="section-intro">
-    Technologies and concepts explored throughout my
-    Mobile Programming learning journey.
-  </p>
-
-  <div class="skills-grid" id="skillsList"></div>
-
+<div class="section-label">What I Have Practised</div>
+<h2>Skills & Tech Stack</h2>
+<p class="section-intro">Technologies and concepts explored throughout my Mobile Programming learning journey.</p>
+<div class="skills-grid" id="skillsList"></div>
 </section>
 
 <!-- RESOURCES -->
-
 <section id="resources">
-
-  <div class="section-label">References & Credits</div>
-  <h2>Resources & Acknowledgement</h2>
-
-  <p class="section-intro">
-    Documentation, libraries, APIs and learning resources
-    that supported the development of my coursework.
-  </p>
-
-  <ul class="resource-list">
-
-    <li>
-      <a href="https://developer.android.com/compose"
-         target="_blank" rel="noopener noreferrer">
-        Android Developers – Jetpack Compose
-      </a>
-      — Official documentation for building Android user interfaces.
-    </li>
-
-    <li>
-      <a href="https://developer.android.com/training/data-storage/room"
-         target="_blank" rel="noopener noreferrer">
-        Room Persistence Library
-      </a>
-      — Documentation for local database storage and data management.
-    </li>
-
-    <li>
-      <a href="https://developer.android.com/develop/ui/compose/navigation"
-         target="_blank" rel="noopener noreferrer">
-        Navigation Compose
-      </a>
-      — Guide to navigation between screens in Jetpack Compose.
-    </li>
-
-    <li>
-      <a href="https://square.github.io/retrofit/"
-         target="_blank" rel="noopener noreferrer">
-        Retrofit
-      </a>
-      — Documentation for making HTTP API requests in Android applications.
-    </li>
-
-    <li>
-      <a href="https://openlibrary.org/dev/docs/api/search"
-         target="_blank" rel="noopener noreferrer">
-        Open Library Search API
-      </a>
-      — API documentation for searching book information.
-    </li>
-
-    <li>
-      <a href="https://firebase.google.com/docs/firestore"
-         target="_blank" rel="noopener noreferrer">
-        Firebase Firestore
-      </a>
-      — Firebase documentation for cloud database services.
-    </li>
-
-    <li>
-      <a href="https://developers.google.com/location-context/fused-location-provider"
-         target="_blank" rel="noopener noreferrer">
-        Google Play Services Location
-      </a>
-      — Documentation for location services using Fused Location Provider.
-    </li>
-
-  </ul>
-
-  <div class="acknowledgement">
-    <h3>AI Assistance Acknowledgement</h3>
-
-    <p>
-      ChatGPT assisted with drafting, organising and refining
-      the e-Portfolio content and HTML structure. The final
-      content and application work are reviewed by the student.
-    </p>
-  </div>
-
+<div class="section-label">References & Credits</div>
+<h2>Resources & Acknowledgement</h2>
+<p class="section-intro">Documentation, libraries, APIs and learning resources that supported the development of my coursework.</p>
+<ul class="resource-list"><li><a href="https://developer.android.com/compose" target="_blank" rel="noopener">Jetpack Compose</a></li>
+<li><a href="https://developer.android.com/training/data-storage/room" target="_blank" rel="noopener">Room Persistence Library</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/navigation" target="_blank" rel="noopener">Navigation Compose</a></li>
+<li><a href="https://square.github.io/retrofit/" target="_blank" rel="noopener">Retrofit</a></li>
+<li><a href="https://openlibrary.org/dev/docs/api/search" target="_blank" rel="noopener">Open Library Search API</a></li>
+<li><a href="https://firebase.google.com/docs/firestore" target="_blank" rel="noopener">Firebase Firestore</a></li>
+<li><a href="https://developers.google.com/location-context/fused-location-provider" target="_blank" rel="noopener">Fused Location Provider</a></li>
+</ul>
+<div class="acknowledgement">
+  <h3>AI Assistance Acknowledgement</h3>
+  <p>ChatGPT and Claude assisted with drafting, organising and refining the e-Portfolio content and HTML structure. The final content and application work are reviewed by the student.</p>
+</div>
 </section>
-
 </main>
 
 <!-- FOOTER -->
-
 <footer>
   <strong>Sarah Hanna · A211516</strong>
   <p>Bachelor of Computer Science with Honours · Mobile Programming</p>
@@ -797,183 +172,214 @@ footer strong { color: #376873; }
 </footer>
 
 <script>
-
 /* LAB DATA */
-
 const labs = [
-  {
-    number: "01",
-    title: "Lab 1: UI",
-    desc: "Built the initial SecondLife interface using Jetpack Compose layouts, text and images.",
-    video: "BsivpEDefUU",
-    reflection: "This lab introduced me to building user interfaces with Jetpack Compose. I learned how to arrange UI elements and display information on the screen."
-  },
-  {
-    number: "02",
-    title: "Lab 2: Interaction",
-    desc: "Explored buttons, text input and interactive elements for SecondLife.",
-    video: "NRt1fPkZvNU",
-    reflection: "This lab helped me understand how users interact with an application. I learned to use buttons, input fields and state to make the interface more interactive."
-  },
-  {
-    number: "03",
-    title: "Lab 3: Material Design",
-    desc: "Applied themes, colours and Material 3 components to the application.",
-    video: "YkcBXNGYXc8",
-    reflection: "I learned how to apply Material Design principles to improve the appearance and consistency of my application. Choosing suitable colours and components helped create a more organised interface."
-  },
-  {
-    number: "04",
-    title: "Lab 4: Navigation",
-    desc: "Connected different application screens using Navigation Compose.",
-    video: "frZU6kIuJ9U",
-    reflection: "This lab introduced navigation between different screens. I learned how to organise the application into multiple screens and allow users to move between them."
-  },
-  {
-    number: "05",
-    title: "Lab 5: Room",
-    desc: "Introduced local database storage using Entity, DAO, Repository and ViewModel.",
-    video: "a75NCGYukXE",
-    reflection: "I learned how Room Database can store information locally in an Android application. Understanding the roles of Entity, DAO, Repository and ViewModel helped me organise the database functionality in SecondLife."
-  }
+ {
+  "number": "01",
+  "title": "Lab 1: UI",
+  "desc": "Built the first SecondLife home screen with a search bar, category cards and a book grid.",
+  "video": "BsivpEDefUU",
+  "reflection": "I built the home screen with a search bar, three category cards (Fiction, Non-Fiction, Uni Books) and a two-column book grid. Showing condition, price and posting time on each card made me decide what a student needs to see before choosing a book.",
+  "shots": [
+   [
+    "images/lab1.jpg",
+    "Home screen layout with categories and book cards"
+   ]
+  ]
+ },
+ {
+  "number": "02",
+  "title": "Lab 2: Interaction",
+  "desc": "Added text input and a Search button that responds to what the user types.",
+  "video": "NRt1fPkZvNU",
+  "reflection": "I used state so that typing “math” and pressing Search shows a message confirming the query. This taught me that the screen updates when state changes. The book list is not filtered in this screen yet, so filtering is the next step.",
+  "shots": [
+   [
+    "images/lab2.jpg",
+    "Search for “math” shows a results message"
+   ]
+  ]
+ },
+ {
+  "number": "03",
+  "title": "Lab 3: Material Design",
+  "desc": "Applied a consistent teal theme and Material 3 components.",
+  "video": "YkcBXNGYXc8",
+  "reflection": "I used one teal colour for headings, buttons, prices and the selected tab, so users can quickly spot what matters. I added seller names and short descriptions to the cards, and learned that more detail makes cards uneven in height.",
+  "shots": [
+   [
+    "images/lab3-1.jpg",
+    "Themed home screen with seller names"
+   ],
+   [
+    "images/lab3-2.jpg",
+    "Cards with book descriptions"
+   ]
+  ]
+ },
+ {
+  "number": "04",
+  "title": "Lab 4: Navigation",
+  "desc": "Connected the home, book details and order confirmation screens.",
+  "video": "frZU6kIuJ9U",
+  "reflection": "I connected the flow from a book card to its details and then to an order confirmation. The main lesson was carrying the chosen book’s title, price and seller to the next screen, and giving users a clear way back home.",
+  "shots": [
+   [
+    "images/lab4-1.jpg",
+    "Book details for the selected book"
+   ],
+   [
+    "images/lab4-2.jpg",
+    "Order confirmation screen"
+   ]
+  ]
+ },
+ {
+  "number": "05",
+  "title": "Lab 5: Room",
+  "desc": "Saved listed books locally using Entity, DAO, Repository and ViewModel.",
+  "video": "a75NCGYukXE",
+  "reflection": "I made a form for title, price, condition, seller and notes. After saving “Math” at RM20, the All Books list showed four books. This helped me see how the form, ViewModel, Repository and DAO each pass the data along.",
+  "shots": [
+   [
+    "images/lab5-1.jpg",
+    "Form to list a pre-loved book"
+   ],
+   [
+    "images/lab5-2.jpg",
+    "Saved book appears in All Books (4)"
+   ]
+  ]
+ }
 ];
 
 /* PROJECT DATA */
-
 const projects = [
-  {
-    label: "PROJECT 1 · LAB 4 + WORKING FEATURES",
-    title: "SecondLife — Textbook Marketplace",
-
-    problem: "University students often buy textbooks for one semester and leave them unused or throw them away. SecondLife is designed to help students list and browse pre-loved textbooks at affordable prices.",
-
-    video: "5XB9SbAThgM",
-
-    lessons: "Through Project 1, I learned how to combine the concepts from the earlier labs to develop a mobile application. I also gained experience designing screens and organising application features around a real-world problem.",
-
-    github: "https://github.com/sarahannaa/A211516_Sarah_DrNorizal_Project1"
-  },
-  {
-    label: "PROJECT 2 · LAB 5 + ROOM DATABASE",
-    title: "SecondLife — Enhanced Application",
-
-    problem: "SecondLife continues to address textbook waste by improving how students manage, discover and share pre-loved books through additional application features.",
-
-    video: "3kRcSPW3Z5c",
-
-    lessons: "Project 2 allowed me to build on my previous work and develop a more complete application. I gained a better understanding of integrating Room database components, managing data and improving the overall user experience.",
-
-    github: "https://github.com/sarahannaa/A211516_Sarah_DrNorizal_Project2"
-  }
+ {
+  "label": "PROJECT 1 · LAB 4 + WORKING FEATURES",
+  "title": "SecondLife — Textbook marketplace",
+  "problem": "University students often buy textbooks for one semester, then leave them unused or throw them away. SecondLife lets students list and browse pre-loved textbooks at affordable prices.",
+  "lessons": "The price calculator was where SDG 12 became part of the app itself: for a RM60 book at a 40% multiplier it suggests RM24, shows an estimated 1.2 kg of paper reused, and can send that price to the add form. I also learned that screens must work as one journey: browse, view details, request, then chat with the seller.",
+  "video": "5XB9SbAThgM",
+  "github": "https://github.com/sarahannaa/A211516_Sarah_DrNorizal_Project1",
+  "shots": [
+   [
+    "images/p1-home.jpg",
+    "Home with Add Book and Price Calc"
+   ],
+   [
+    "images/details.jpg",
+    "Book details"
+   ],
+   [
+    "images/request.jpg",
+    "Request confirmation"
+   ],
+   [
+    "images/chat.jpg",
+    "Chat with seller"
+   ],
+   [
+    "images/addform.jpg",
+    "Add book form"
+   ],
+   [
+    "images/estimator.jpg",
+    "Resale price and SDG 12 calculator"
+   ],
+   [
+    "images/p1-summary.jpg",
+    "All books list"
+   ]
+  ]
+ },
+ {
+  "label": "PROJECT 2 · LAB 5 + ROOM DATABASE",
+  "title": "SecondLife — Enhanced Connected application",
+  "problem": "Listing a book takes manual typing, and listings saved on one phone cannot be seen by other students. Project 2 adds ISBN search, a community shelf and a pickup location.",
+  "lessons": "Searching ISBN 9780140328721 found Fantastic Mr. Fox, which could then be used in a new listing, so users type less. The Community Shelf taught me to get a location and share a book with it. Testing showed repeated entries and raw coordinates, so next I would block duplicate shares and show a place name.",
+  "video": "3kRcSPW3Z5c",
+  "github": "https://github.com/sarahannaa/A211516_Sarah_DrNorizal_Project2",
+  "shots": [
+   [
+    "images/p2-home.jpg",
+    "Home with Scan Book and Community"
+   ],
+   [
+    "images/api.jpg",
+    "ISBN search using a web API"
+   ],
+   [
+    "images/sensor.jpg",
+    "Community Shelf with GPS location"
+   ],
+   [
+    "images/p2-summary.jpg",
+    "All books list with 5 books"
+   ],
+   [
+    "images/details.jpg",
+    "Book details"
+   ],
+   [
+    "images/request.jpg",
+    "Request confirmation"
+   ],
+   [
+    "images/chat.jpg",
+    "Chat with seller"
+   ],
+   [
+    "images/addform.jpg",
+    "Add book form"
+   ],
+   [
+    "images/estimator.jpg",
+    "Resale price and SDG 12 calculator"
+   ]
+  ]
+ }
 ];
 
-/* YOUTUBE VIDEO FUNCTION */
-
+/* HELPERS */
 function videoEmbed(id, title) {
-  return `
-    <div class="video">
-      <iframe
-        src="https://www.youtube.com/embed/${id}"
-        title="${title} video"
-        loading="lazy"
-        allowfullscreen>
-      </iframe>
-    </div>
-  `;
+  return `<div class="video"><iframe src="https://www.youtube.com/embed/${id}" title="${title} video" loading="lazy" allowfullscreen></iframe></div>`;
+}
+function screenshots(list) {
+  return `<div class="shots">${list.map(([src, label]) => `<figure><a href="${src}" target="_blank"><img src="${src}" alt="${label}" loading="lazy"></a><figcaption>${label}</figcaption></figure>`).join("")}</div>`;
 }
 
 /* DISPLAY LABS */
-
-document.getElementById("labList").innerHTML =
-  labs.map(lab => `
-    <article class="lab-card">
-
-      <div class="lab-label">
-        LABORATORY ${lab.number}
-      </div>
-
-      <h3>${lab.title}</h3>
-
-      <p>${lab.desc}</p>
-
-      ${videoEmbed(lab.video, lab.title)}
-
-      <p class="reflection">
-        <strong>Reflection</strong>
-        ${lab.reflection}
-      </p>
-
-    </article>
-  `).join("");
+document.getElementById("labList").innerHTML = labs.map(lab => `
+  <article class="lab-card">
+    <div class="lab-label">LABORATORY ${lab.number}</div>
+    <h3>${lab.title}</h3>
+    <p>${lab.desc}</p>
+    ${screenshots(lab.shots)}
+    ${videoEmbed(lab.video, lab.title)}
+    <p class="reflection"><strong>Reflection</strong>${lab.reflection}</p>
+  </article>`).join("");
 
 /* DISPLAY PROJECTS */
-
-document.getElementById("projectList").innerHTML =
-  projects.map(project => `
-    <article class="project-card">
-
-      <span class="project-label">${project.label}</span>
-
-      <h3>${project.title}</h3>
-
-      <div class="project-grid">
-
-        <div class="project-detail">
-          <h4>Problem Statement</h4>
-          <p>${project.problem}</p>
-        </div>
-
-        <div class="project-detail">
-          <h4>Lessons Learned</h4>
-          <p>${project.lessons}</p>
-        </div>
-
-      </div>
-
-      <h4>Video Self Reflection (VSR)</h4>
-
-      ${videoEmbed(project.video, project.title)}
-
-      <p>
-        <a class="btn btn-primary"
-           href="${project.github}"
-           target="_blank"
-           rel="noopener noreferrer">
-          View on GitHub
-        </a>
-      </p>
-
-    </article>
-  `).join("");
+document.getElementById("projectList").innerHTML = projects.map(project => `
+  <article class="project-card">
+    <span class="project-label">${project.label}</span>
+    <h3>${project.title}</h3>
+    <div class="project-detail"><h4>Problem Statement</h4><p>${project.problem}</p></div>
+    <h4>App Screenshots</h4>
+    ${screenshots(project.shots)}
+    <div class="project-detail"><h4>Lessons Learned</h4><p>${project.lessons}</p></div>
+    <h4>Video Self Reflection (VSR)</h4>
+    ${videoEmbed(project.video, project.title)}
+    <p><a class="btn" href="${project.github}" target="_blank" rel="noopener noreferrer">View on GitHub</a></p>
+  </article>`).join("");
 
 /* SKILLS */
+const skills = [["Kotlin", "Programming language for Android development."], ["Jetpack Compose", "Building declarative user interfaces."], ["Material Design 3", "Consistent design and UI components."], ["Navigation Compose", "Moving between application screens."], ["Room Database", "Local data persistence."], ["ViewModel", "Managing UI-related application data."], ["DAO & Repository", "Organising database operations."], ["Android Studio", "Android development environment."], ["Git & GitHub", "Version control and code repositories."]];
+document.getElementById("skillsList").innerHTML = skills.map(skill => `
+  <article class="skill-card"><h3>${skill[0]}</h3><p>${skill[1]}</p></article>`).join("");
 
-const skills = [
-  ["Kotlin", "Programming language for Android development."],
-  ["Jetpack Compose", "Building declarative user interfaces."],
-  ["Material Design 3", "Consistent design and UI components."],
-  ["Navigation Compose", "Moving between application screens."],
-  ["Room Database", "Local data persistence."],
-  ["ViewModel", "Managing UI-related application data."],
-  ["DAO & Repository", "Organising database operations."],
-  ["Android Studio", "Android development environment."],
-  ["Git & GitHub", "Version control and code repositories."]
-];
-
-document.getElementById("skillsList").innerHTML =
-  skills.map(skill => `
-    <article class="skill-card">
-      <h3>${skill[0]}</h3>
-      <p>${skill[1]}</p>
-    </article>
-  `).join("");
-
-/* FOOTER YEAR */
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
-
 </body>
 </html>
